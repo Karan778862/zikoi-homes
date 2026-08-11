@@ -17,13 +17,13 @@ export default function ProjectDetailView() {
     return <Navigate to="/" replace />;
   }
 
-  const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, as: 'url' });
+  const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, query: '?url' });
   
   const getProjectImages = (projectId) => {
     const images = [];
     for (const path in allImages) {
       if (path.includes(`/src/assets/projects/${projectId}/`)) {
-        images.push(allImages[path]);
+        images.push(allImages[path].default || allImages[path]);
       }
     }
     return images;

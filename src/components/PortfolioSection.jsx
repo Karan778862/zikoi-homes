@@ -6,12 +6,12 @@ export default function PortfolioSection() {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
 
-const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, as: 'url' });
+  const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, query: '?url' });
 
   const getProjectImage = (projectId) => {
     for (const path in allImages) {
       if (path.includes(`/src/assets/projects/${projectId}/`)) {
-        return allImages[path];
+        return allImages[path].default || allImages[path];
       }
     }
     return "/luxury_living_room.png"; // fallback
