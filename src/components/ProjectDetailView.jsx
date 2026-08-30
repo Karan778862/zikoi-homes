@@ -1,6 +1,16 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, MapPin, Calendar, Layers, Hammer, Shield } from 'lucide-react';
 import { useLocation, useNavigate, Navigate } from 'react-router-dom';
+import bunglow1 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(11).jpg';
+import bunglow2 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(19).jpg';
+import bunglow3 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(5).jpg';
+import bunglow4 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(6).jpg';
+import one8_1 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(1).jpg';
+import one8_2 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(12).jpg';
+import one8_3 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(2).jpg';
+import one8_4 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(4).jpg';
+import one8_5 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(7).jpg';
+import one8_6 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(9).jpg';
 
 export default function ProjectDetailView() {
   const location = useLocation();
@@ -20,9 +30,17 @@ export default function ProjectDetailView() {
   const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, query: '?url' });
   
   const getProjectImages = (projectId) => {
+    if (projectId === "BUNGLOW, NEW YORK") {
+      return [bunglow1, bunglow2, bunglow3, bunglow4];
+    }
+    if (projectId === "ONE8 COMMUNE, GURUGRAM") {
+      return [one8_1, one8_2, one8_3, one8_4, one8_5, one8_6];
+    }
     const images = [];
+    const normalizedId = projectId.toLowerCase().replace(/[^a-z0-9]/g, '');
     for (const path in allImages) {
-      if (path.includes(`/src/assets/projects/${projectId}/`)) {
+      const normalizedPath = path.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (normalizedPath.includes(normalizedId)) {
         images.push(allImages[path].default || allImages[path]);
       }
     }
@@ -68,7 +86,7 @@ export default function ProjectDetailView() {
       {/* Hero Header Area */}
       <div 
         className="detail-hero"
-        style={{ backgroundImage: `url(${bannerImage})` }}
+        style={{ backgroundImage: `url("${bannerImage}")` }}
       />
 
       {/* Main Content Area */}
@@ -159,7 +177,7 @@ export default function ProjectDetailView() {
             <div className="gallery-layout-grid">
               {details.images.map((img, i) => (
                 <div key={i} className="gallery-img-box glass-panel">
-                  <div className="gallery-img-inner" style={{ backgroundImage: `url(${img})` }} />
+                  <div className="gallery-img-inner" style={{ backgroundImage: `url("${img}")` }} />
                 </div>
               ))}
             </div>

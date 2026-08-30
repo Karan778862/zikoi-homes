@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Layers, Utensils, GlassWater, Landmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import bunglow1 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(11).jpg';
+import one8_1 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(1).jpg';
 
 export default function PortfolioSection() {
   const navigate = useNavigate();
@@ -9,8 +11,10 @@ export default function PortfolioSection() {
   const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, query: '?url' });
 
   const getProjectImage = (projectId) => {
+    const normalizedId = projectId.toLowerCase().replace(/[^a-z0-9]/g, '');
     for (const path in allImages) {
-      if (path.includes(`/src/assets/projects/${projectId}/`)) {
+      const normalizedPath = path.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (normalizedPath.includes(normalizedId)) {
         return allImages[path].default || allImages[path];
       }
     }
@@ -24,6 +28,22 @@ export default function PortfolioSection() {
   ];
 
   const projects = [
+    {
+      id: "ONE8 COMMUNE, GURUGRAM",
+      title: "ONE8 COMMUNE, GURUGRAM",
+      location: "Gurugram",
+      category: "commercial",
+      tag: "Commercial Space",
+      image: one8_1
+    },
+    {
+      id: "BUNGLOW, NEW YORK",
+      title: "BUNGLOW, NEW YORK",
+      location: "New York",
+      category: "residential",
+      tag: "Luxury Residential",
+      image: bunglow1
+    },
     {
       id: "custom-furniture-zikoi",
       title: "Custom Furniture Zikoi",
@@ -91,15 +111,16 @@ export default function PortfolioSection() {
               className="portfolio-card glass-panel animate-fade-in-up"
               onClick={() => handleProjectClick(project)}
             >
-              <div 
-                className="project-image-box" 
-                style={{ backgroundImage: `url(${project.image})` }}
-              >
-                <div className="project-overlay">
-                  <span className="project-tag">{project.tag}</span>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-location">{project.location}</p>
-                </div>
+              <div className="project-image-wrapper">
+                <div 
+                  className="project-image-box" 
+                  style={{ backgroundImage: `url("${project.image}")` }}
+                />
+              </div>
+              <div className="project-info">
+                <span className="project-tag">{project.tag}</span>
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-location">{project.location}</p>
               </div>
             </div>
           ))}
@@ -173,9 +194,16 @@ export default function PortfolioSection() {
         .portfolio-card {
           border-radius: 8px;
           overflow: hidden;
-          height: 380px;
-          position: relative;
           cursor: pointer;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+
+        .project-image-wrapper {
+          width: 100%;
+          height: 280px;
+          overflow: hidden;
         }
 
         .project-image-box {
@@ -184,29 +212,17 @@ export default function PortfolioSection() {
           background-size: cover;
           background-position: center;
           transition: var(--transition-smooth);
-          position: relative;
         }
 
         .portfolio-card:hover .project-image-box {
           transform: scale(1.05);
         }
 
-        .project-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.4) 60%, transparent 100%);
+        .project-info {
+          padding: 1.5rem;
           display: flex;
           flex-direction: column;
-          justify-content: flex-end;
-          padding: 2.5rem;
-          transition: var(--transition-smooth);
-        }
-
-        .portfolio-card:hover .project-overlay {
-          background: linear-gradient(to top, rgba(10, 10, 10, 0.98) 0%, rgba(197, 168, 128, 0.15) 100%);
+          flex-grow: 1;
         }
 
         .project-tag {
@@ -220,7 +236,7 @@ export default function PortfolioSection() {
         }
 
         .project-title {
-          font-size: 1.6rem;
+          font-size: 1.5rem;
           color: var(--text-primary);
           margin-bottom: 0.25rem;
         }

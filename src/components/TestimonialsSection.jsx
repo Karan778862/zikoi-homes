@@ -1,9 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import reviewImg1 from '../assets/review-image/1.jpeg';
+import reviewImg2 from '../assets/review-image/2.jpeg';
+import reviewImg3 from '../assets/review-image/3.jpeg';
+import reviewImg4 from '../assets/review-image/4.jpeg';
 
 export default function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(4);
+  const [selectedImage, setSelectedImage] = useState(null);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
 
@@ -52,25 +58,25 @@ export default function TestimonialsSection() {
       name: "VIKAS KHANNA",
       role: "MICHELIN STAR CHEF",
       text: "Zikoi Homes truly understands luxury. They brought my vision in New York to life effortlessly.",
-      image: "/luxury_living_room.png"
+      image: reviewImg1
     },
     {
       name: "PRIYANKA MEHTA",
       role: "DESIGNER",
       text: "Their attention to detail and commitment to perfection is remarkable.",
-      image: "/luxury_office.png"
+      image: reviewImg2
     },
     {
       name: "ROHIT BAL",
       role: "ARCHITECT",
       text: "A talented team that combines creativity with precision in every project.",
-      image: "/luxury_restaurant.png"
+      image: reviewImg3
     },
     {
       name: "VIRAT KOHLI",
       role: "FOUNDER, 18TH COMMUNE",
       text: "Zikoi Homes created a space that reflects the soul of 18th Commune.",
-      image: "/luxury_office.png"
+      image: reviewImg4
     },
     {
       name: "GIANLUCA PELLIZZONI",
@@ -131,28 +137,29 @@ export default function TestimonialsSection() {
           onTouchEnd={onTouchEnd}
         >
           {visibleTestimonials.map((item, index) => (
-            <div key={`${currentIndex}-${index}`} className="testi-card-collab">
+            <div key={`${currentIndex}-${index}`} className="testi-card-collab" onClick={() => setSelectedImage(item.image)} style={{ cursor: 'pointer' }}>
               {/* Image Container */}
               <div
                 className="testi-card-image"
                 style={{ backgroundImage: `url(${item.image})` }}
               >
               </div>
-
-              {/* Review Content (Shown on hover) */}
-              <div className="testi-card-body">
-                <div className="testi-quote-mark">&#8221;</div>
-                <p className="testi-card-text">{item.text}</p>
-              </div>
-
-              {/* Always visible info at bottom */}
-              <div className="testi-card-info">
-                <h4 className="testi-card-name">{item.name}</h4>
-                <span className="testi-card-role">{item.role}</span>
-              </div>
             </div>
           ))}
         </div>
+
+        {/* Lightbox / Popup */}
+        {selectedImage && typeof document !== 'undefined' && createPortal(
+          <div className="testi-lightbox" onClick={() => setSelectedImage(null)}>
+            <div className="testi-lightbox-content" onClick={(e) => e.stopPropagation()}>
+              <button className="testi-lightbox-close" onClick={() => setSelectedImage(null)}>
+                <X size={24} />
+              </button>
+              <img src={selectedImage} alt="Review" className="testi-lightbox-img" />
+            </div>
+          </div>,
+          document.body
+        )}
       </div>
 
       <style dangerouslySetInnerHTML={{
@@ -280,8 +287,74 @@ export default function TestimonialsSection() {
         }
 
         .testi-card-collab:hover .testi-card-image {
-          filter: grayscale(80%) contrast(1.1) brightness(0.2);
           transform: scale(1.05);
+        }
+
+        /* Lightbox Styles */
+        .testi-lightbox {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          background: rgba(0, 0, 0, 0.9);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 999999;
+          padding: 2rem;
+        }
+
+        .testi-lightbox-content {
+          position: relative;
+          max-width: 90vw;
+          max-height: 90vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .testi-lightbox-img {
+          max-width: 100%;
+          max-height: 90vh;
+          object-fit: contain;
+          border-radius: 8px;
+        }
+
+        .testi-lightbox-close {
+          position: fixed;
+          top: 20px;
+          right: 30px;
+          background: rgba(0, 0, 0, 0.5);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: #fff;
+          font-size: 2rem;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          line-height: 1;
+          z-index: 1000000;
+        }
+
+        .testi-lightbox-close:hover {
+          color: var(--color-gold);
+          border-color: var(--color-gold);
+          background: rgba(0, 0, 0, 0.8);
+        }
+
+        @media (max-width: 768px) {
+          .testi-lightbox-close {
+            top: 10px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+          }
         }
 
         /* Always Visible Info */

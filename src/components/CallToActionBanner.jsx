@@ -7,7 +7,7 @@ export default function CallToActionBanner() {
       <div className="cta-banner-container">
         <div className="cta-banner-image">
           {/* Using a dark interior placeholder to match the aesthetic */}
-          <img src="Every_Space_Tells.png" alt="Premium Furniture Setup" />
+          <img src="/Every_Space_Tells.jpg" alt="Premium Furniture Setup" />
         </div>
         <div className="cta-banner-content">
           <h2 className="cta-heading">

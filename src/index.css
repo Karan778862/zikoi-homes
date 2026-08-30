@@ -1,21 +1,63 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
 
 :root {
-  /* Design Tokens - Sophisticated Deep Black & Satin Gold */
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
-  --bg-tertiary: #141414;
-  --bg-glass: rgba(0, 0, 0, 0.8);
-  --bg-glass-hover: rgba(10, 10, 10, 0.9);
+  /* ========================================================
+     THEME: SOFT DARK THEME (Saved for later)
+     To use this theme, replace the active variables below with:
+     --bg-primary: #121212;
+     --bg-secondary: #1a1a1a;
+     --bg-tertiary: #242424;
+     --bg-glass: rgba(18, 18, 18, 0.8);
+  /* ========================================================
+     THEME: MIDNIGHT BLUE THEME (Saved for later)
+     To use this theme, replace the active variables below with:
+     --bg-primary: #0a1128;
+     --bg-secondary: #121b36;
+     --bg-tertiary: #1b2647;
+     --bg-glass: rgba(10, 17, 40, 0.8);
+     --bg-glass-hover: rgba(18, 27, 54, 0.9);
+     ======================================================== */
+
+  /* ========================================================
+     THEME: DEEP EMERALD THEME (Saved for later)
+     To use this theme, replace the active variables below with:
+     --bg-primary: #091713;
+     --bg-secondary: #10241e;
+     --bg-tertiary: #163028;
+     --bg-glass: rgba(9, 23, 19, 0.8);
+     --bg-glass-hover: rgba(16, 36, 30, 0.9);
+     --text-primary: #ffffff;
+     --text-secondary: #d1d1d1;
+     --text-muted: #888888;
+  /* ========================================================
+     THEME: LUX MARIA (Saved for later)
+     To use this theme, replace the active variables below with:
+     --bg-primary: #F9F5EF;
+     --bg-secondary: #FAEFE3;
+     --bg-tertiary: #E8DBD1;
+     --bg-glass: rgba(249, 245, 239, 0.85);
+     --bg-glass-hover: rgba(250, 239, 227, 0.95);
+     --text-primary: #5C4336;
+     --text-secondary: #B7A49C;
+     --text-muted: #8F7D75;
+     ======================================================== */
+
+  /* ACTIVE THEME - Custom Charcoal Gray */
+  --bg-primary: #1c1d21;
+  --bg-secondary: #24252a;
+  --bg-tertiary: #2d2e34;
+  --bg-glass: rgba(28, 29, 33, 0.85);
+  --bg-glass-hover: rgba(36, 37, 42, 0.95);
   
+  /* Original Classic Gold Accents */
   --color-gold-light: #f7e8c4;
   --color-gold: #cda869;
   --color-gold-dark: #997b48;
   --color-gold-accent: #d4af37;
   
-  --text-primary: #ffffff;
-  --text-secondary: #d1d1d1;
-  --text-muted: #888888;
+  --text-primary: #f2f2f2;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
   
   --border-glass: rgba(205, 168, 105, 0.15);
   --border-glass-hover: rgba(205, 168, 105, 0.35);
@@ -306,7 +348,7 @@ textarea.form-input {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #000000;
+  background-color: var(--bg-primary);
   display: flex;
   justify-content: center;
   align-items: center;

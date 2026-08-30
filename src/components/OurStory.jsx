@@ -32,7 +32,7 @@ export default function OurStory() {
         </div>
 
         <div ref={imgRef} className="story-visual reveal-right">
-          <img src="/Ourstory.png" alt="Zikoi Homes Journey" className="story-image" />
+          <img src="/OurStory.png" alt="Zikoi Homes Journey" className="story-image" />
           <div className="story-accent"></div>
         </div>
       </div>
