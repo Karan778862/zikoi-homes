@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Layers, Utensils, GlassWater, Landmark } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import bunglow1 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(11).jpg';
-import one8_1 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(1).jpg';
+import { createPortal } from 'react-dom';
+import ProjectDetailView from './ProjectDetailView';
 
 export default function PortfolioSection() {
-  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, query: '?url' });
 
@@ -29,12 +28,20 @@ export default function PortfolioSection() {
 
   const projects = [
     {
+      id: "PUNJAB MEET HOUSE",
+      title: "PUNJAB MEET HOUSE",
+      location: "Jersey City",
+      category: "commercial",
+      tag: "Commercial Space",
+      image: getProjectImage("PUNJAB MEET HOUSE")
+    },
+    {
       id: "ONE8 COMMUNE, GURUGRAM",
       title: "ONE8 COMMUNE, GURUGRAM",
       location: "Gurugram",
       category: "commercial",
       tag: "Commercial Space",
-      image: one8_1
+      image: getProjectImage("ONE8 COMMUNE, GURUGRAM")
     },
     {
       id: "BUNGLOW, NEW YORK",
@@ -42,7 +49,7 @@ export default function PortfolioSection() {
       location: "New York",
       category: "residential",
       tag: "Luxury Residential",
-      image: bunglow1
+      image: getProjectImage("BUNGLOW, NEW YORK")
     },
     {
       id: "custom-furniture-zikoi",
@@ -75,7 +82,7 @@ export default function PortfolioSection() {
     : projects.filter(p => p.category === activeFilter);
 
   const handleProjectClick = (project) => {
-    navigate('/project', { state: { project } });
+    setSelectedProject(project);
   };
 
   return (
@@ -129,6 +136,11 @@ export default function PortfolioSection() {
         {/* Global Reach Counter (Trust Section moved to separate component) */}
 
       </div>
+
+      {selectedProject && typeof document !== 'undefined' && createPortal(
+        <ProjectDetailView project={selectedProject} onClose={() => setSelectedProject(null)} />,
+        document.body
+      )}
 
       <style dangerouslySetInnerHTML={{__html: `
         .portfolio-section {

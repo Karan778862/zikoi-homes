@@ -325,9 +325,9 @@ export default function HighlightServices() {
           left: 0;
           width: 100vw;
           height: 100vh;
-          background: rgba(5, 5, 5, 0.75);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
+          background: rgba(255, 255, 255, 0.15);
+          backdrop-filter: blur(30px);
+          -webkit-backdrop-filter: blur(30px);
           z-index: 9999;
           display: flex;
           flex-direction: column;

@@ -165,7 +165,7 @@ export default function TestimonialsSection() {
       <style dangerouslySetInnerHTML={{
         __html: `
         .testimonials-section {
-          background-color: #050505; /* Deep black theme */
+          background-color: var(--bg-primary);
           position: relative;
           overflow: hidden;
           padding-top: 5rem;

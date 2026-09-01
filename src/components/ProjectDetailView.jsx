@@ -1,41 +1,20 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, MapPin, Calendar, Layers, Hammer, Shield } from 'lucide-react';
-import { useLocation, useNavigate, Navigate } from 'react-router-dom';
-import bunglow1 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(11).jpg';
-import bunglow2 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(19).jpg';
-import bunglow3 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(5).jpg';
-import bunglow4 from '../assets/projects/BUNGLOW, NEW YORK/BUNGLOW, NEW YORK(6).jpg';
-import one8_1 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(1).jpg';
-import one8_2 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(12).jpg';
-import one8_3 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(2).jpg';
-import one8_4 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(4).jpg';
-import one8_5 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(7).jpg';
-import one8_6 from '../assets/projects/ONE8 COMMUNE, GURUGRAM/ONE8 COMMUNE , GURUGRAM(9).jpg';
 
-export default function ProjectDetailView() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const project = location.state?.project;
-  // Scroll to top when the detail view is opened
+export default function ProjectDetailView({ project, onClose }) {
+  // Prevent body scrolling when modal is open
   useEffect(() => {
-    if (project) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, [project]);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, []);
 
-  if (!project) {
-    return <Navigate to="/" replace />;
-  }
+  if (!project) return null;
 
   const allImages = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,svg,webp,avif,heic,JPG,JPEG,PNG}', { eager: true, query: '?url' });
   
   const getProjectImages = (projectId) => {
-    if (projectId === "BUNGLOW, NEW YORK") {
-      return [bunglow1, bunglow2, bunglow3, bunglow4];
-    }
-    if (projectId === "ONE8 COMMUNE, GURUGRAM") {
-      return [one8_1, one8_2, one8_3, one8_4, one8_5, one8_6];
-    }
     const images = [];
     const normalizedId = projectId.toLowerCase().replace(/[^a-z0-9]/g, '');
     for (const path in allImages) {
@@ -75,7 +54,7 @@ export default function ProjectDetailView() {
       {/* Top Banner Navigation */}
       <div className="detail-navbar">
         <div className="container navbar-inner">
-          <button className="back-btn" onClick={() => navigate(-1)} id="back-to-portfolio-btn">
+          <button className="back-btn" onClick={onClose} id="back-to-portfolio-btn">
             <ArrowLeft className="back-arrow" />
             <span>Back to Workbook</span>
           </button>
@@ -188,16 +167,21 @@ export default function ProjectDetailView() {
 
       <style dangerouslySetInnerHTML={{__html: `
         .project-detail-view-container {
-          width: 100%;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: 9999;
+          overflow-y: auto;
           background-color: var(--bg-primary);
-          animation: pageFadeIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-          padding-top: var(--navbar-height);
+          animation: pageFadeIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
         @keyframes pageFadeIn {
           from {
             opacity: 0;
-            transform: scale(1.02);
+            transform: scale(0.95);
           }
           to {
             opacity: 1;
